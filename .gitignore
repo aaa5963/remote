@@ -1,0 +1,34 @@
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Node / JS
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Build outputs
+/dist/
+/build/
+/out/
+
+# Editor
+.vscode/
+.idea/
+
+# Logs
+logs
+*.log
+
+# Electron heavy files
+/electron/node_modules/
+/electron/out/
+
+# Marp outputs
+*.pdf
+*.pptx
+
+# Misc
+Thumbs.db
