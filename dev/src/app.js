@@ -1453,6 +1453,9 @@ class ResidentWindow {
                 window.inbox.nowCount = Math.max(0, (window.inbox.nowCount || 0) - 1);
                 window.menubarHud?.refresh();
             }
+
+            // 完了・連絡モーダル表示
+            window.doneFollow?.open(this.currentTask);
             
             // 次のタスクを表示（デモ用）
             setTimeout(() => {
@@ -1528,6 +1531,11 @@ class MenubarHUD {
         this.inboxEl = document.getElementById('mb-inbox');
         this.tick();
         setInterval(() => this.tick(), 1000 * 30);
+
+        // クリックでレビューを開く（簡易導線）
+        this.timeEl?.addEventListener('click', () => {
+            window.weeklyReview?.open();
+        });
     }
     tick() {
         if (this.timeEl) {
@@ -1858,6 +1866,72 @@ class ContextInput {
 }
 
 // 通知システム
+class DoneFollowModal {
+    constructor() {
+        this.modal = document.getElementById('done-modal');
+        this.textarea = document.getElementById('done-template');
+        this.btnSend = document.getElementById('done-send');
+        this.btnClose = document.getElementById('done-close');
+        this.bind();
+    }
+    bind() {
+        this.btnClose?.addEventListener('click', () => this.close());
+        this.btnSend?.addEventListener('click', () => {
+            this.copyToClipboard();
+            NotificationSystem.show('完了連絡の文面をコピーしました', 'success');
+            this.close();
+        });
+    }
+    open(task) {
+        const now = new Date().toLocaleString('ja-JP');
+        const body = `お疲れさまです。\n\n「${task.text}」について、${now} に完了しました。\n必要であればご確認ください。\n\n引き続きよろしくお願いします。`;
+        this.textarea.value = body;
+        this.modal.classList.remove('hidden');
+    }
+    close() { this.modal.classList.add('hidden'); }
+    copyToClipboard() { this.textarea.select(); document.execCommand('copy'); }
+}
+
+class WeeklyReviewModal {
+    constructor() {
+        this.modal = document.getElementById('review-modal');
+        this.kpis = document.getElementById('review-kpis');
+        this.btnClose = document.getElementById('review-close');
+        this.bind();
+        this.armAutoOpen();
+    }
+    bind() { this.btnClose?.addEventListener('click', () => this.close()); }
+    open() {
+        const kpi = this.generateKPIs();
+        this.kpis.innerHTML = `
+            <div>連続集中: ${kpi.focus.join(' / ')} 分</div>
+            <div>まとめ処理: ${kpi.batchPerDay.toFixed(1)} 回/日</div>
+            <div>見積り誤差: ±${kpi.estError}%</div>
+            <div>交渉受け入れ: ${kpi.negAccept}%</div>
+        `;
+        this.modal.classList.remove('hidden');
+    }
+    close() { this.modal.classList.add('hidden'); }
+    generateKPIs() {
+        return {
+            focus: [70, 65, 80],
+            batchPerDay: 2.6,
+            estError: 22,
+            negAccept: 72
+        };
+    }
+    armAutoOpen() {
+        setInterval(() => {
+            const d = new Date();
+            const isFri = d.getDay() === 5;
+            if (isFri && d.getHours() >= 16) {
+                this.open();
+            }
+        }, 5 * 60 * 1000);
+    }
+}
+
+// 通知システム
 class NotificationSystem {
     static show(message, type = 'info', duration = 3000) {
         const toast = document.createElement('div');
@@ -1905,6 +1979,8 @@ try {
         window.triage = new TriageOverlay();
         window.batch = new BatchPanel();
         window.contextInput = new ContextInput();
+        window.doneFollow = new DoneFollowModal();
+        window.weeklyReview = new WeeklyReviewModal();
         
         // 全クラスに通知機能を追加
         [window.residentWindow, window.commandPalette, window.pleasureInput, 
