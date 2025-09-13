@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TaskKiller - タスク管理を殺すアプリ</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- メニューバー風HUD -->
+    <div id="menubar-hud" class="menubar-hud">
+        <div class="mb-item" id="mb-time">--:--</div>
+        <div class="mb-item" id="mb-next-focus">次の集中 14:00</div>
+        <div class="mb-item" id="mb-now-quota">いま 0/2</div>
+        <div class="mb-item" id="mb-inbox">Inbox 0</div>
+        <div class="mb-item" id="mb-batch">まとめ処理</div>
+        <div class="mb-item" id="mb-interrupt">割り込み</div>
+    </div>
+    <!-- 常駐ウィンドウ -->
+    <div id="resident-window" class="resident-window">
+        <div class="task-display">
+            <div class="task-text">🎯 資料作成 15:30まで</div>
+            <div class="status-indicator">
+                <span class="status-dot active"></span>
+                <span class="status-dot active"></span>
+                <span class="status-dot"></span>
+            </div>
+        </div>
+        <div class="quick-actions">
+            <button id="complete-btn" class="quick-btn">完了</button>
+            <button id="postpone-btn" class="quick-btn">延期</button>
+            <button id="consult-btn" class="quick-btn">相談</button>
+            <button id="interrupt-btn" class="quick-btn">割り込み</button>
+            <button id="inbox-btn" class="quick-btn">Inbox</button>
+        </div>
+    </div>
+
+    <!-- コマンドパレット -->
+    <div id="command-palette" class="command-palette hidden">
+        <div class="palette-header">
+            <span class="palette-title">TaskKiller</span>
+            <button id="palette-close" class="palette-close">×</button>
+        </div>
+        <div class="command-input-container">
+            <input id="command-input" class="command-input" placeholder="tk next" autocomplete="off">
+        </div>
+        <div class="command-suggestions">
+            <div class="command-item" data-command="next">
+                <span class="command-icon">📋</span>
+                <span class="command-name">next</span>
+                <span class="command-desc">次にやることを表示</span>
+            </div>
+            <div class="command-item" data-command="done">
+                <span class="command-icon">✅</span>
+                <span class="command-name">done</span>
+                <span class="command-desc">現在のタスクを完了</span>
+            </div>
+            <div class="command-item" data-command="later">
+                <span class="command-icon">⏰</span>
+                <span class="command-name">later</span>
+                <span class="command-desc">後回しにする</span>
+            </div>
+            <div class="command-item" data-command="focus">
+                <span class="command-icon">🎯</span>
+                <span class="command-name">focus</span>
+                <span class="command-desc">集中モードON</span>
+            </div>
+            <div class="command-item" data-command="break">
+                <span class="command-icon">☕</span>
+                <span class="command-name">break</span>
+                <span class="command-desc">休憩提案</span>
+            </div>
+            <div class="command-item" data-command="input">
+                <span class="command-icon">✨</span>
+                <span class="command-name">input</span>
+                <span class="command-desc">快感入力モード</span>
+            </div>
+            <div class="command-item" data-command="context">
+                <span class="command-icon">🧩</span>
+                <span class="command-name">context</span>
+                <span class="command-desc">コンテキスト入力（見積/締切/分解）</span>
+            </div>
+            <div class="command-item" data-command="help">
+                <span class="command-icon">❓</span>
+                <span class="command-name">help</span>
+                <span class="command-desc">ヘルプ表示</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- オーバーレイ -->
+    <div id="palette-overlay" class="palette-overlay hidden"></div>
+
+    <!-- 快感入力モーダル -->
+    <div id="pleasure-input-modal" class="pleasure-modal hidden">
+        <div class="pleasure-content">
+            <div class="pleasure-header">
+                <h3>✨ 思いついたことを教えて</h3>
+                <button id="pleasure-close" class="pleasure-close">×</button>
+            </div>
+            
+            <div class="input-methods">
+                <div class="input-method active" data-method="text">
+                    <span class="method-icon">💭</span>
+                    <span class="method-name">テキスト</span>
+                </div>
+                <div class="input-method" data-method="voice">
+                    <span class="method-icon">🎤</span>
+                    <span class="method-name">音声</span>
+                </div>
+                <div class="input-method" data-method="mood">
+                    <span class="method-icon">😊</span>
+                    <span class="method-name">気分</span>
+                </div>
+            </div>
+
+            <div class="input-area">
+                <!-- テキスト入力 -->
+                <div id="text-input-area" class="input-panel active">
+                    <textarea id="pleasure-text" placeholder="例: 明日の企画書、疲れた、MTGの準備..." rows="3"></textarea>
+                    <div class="input-suggestions">
+                        <button class="suggestion-btn" data-text="資料作成が必要">📄 資料作成が必要</button>
+                        <button class="suggestion-btn" data-text="疲れている">😴 疲れている</button>
+                        <button class="suggestion-btn" data-text="MTGの準備">📅 MTGの準備</button>
+                    </div>
+                </div>
+
+                <!-- 音声入力 -->
+                <div id="voice-input-area" class="input-panel">
+                    <div class="voice-recorder">
+                        <button id="voice-btn" class="voice-button">
+                            <span class="voice-icon">🎤</span>
+                            <span class="voice-text">タップして話す</span>
+                        </button>
+                        <div class="voice-wave hidden">
+                            <div class="wave-bar"></div>
+                            <div class="wave-bar"></div>
+                            <div class="wave-bar"></div>
+                            <div class="wave-bar"></div>
+                            <div class="wave-bar"></div>
+                        </div>
+                        <div id="voice-result" class="voice-result"></div>
+                    </div>
+                </div>
+
+                <!-- 気分入力 -->
+                <div id="mood-input-area" class="input-panel">
+                    <div class="mood-selector">
+                        <div class="mood-question">今の気分は？</div>
+                        <div class="mood-options">
+                            <button class="mood-btn" data-mood="energetic" data-emoji="⚡">やる気</button>
+                            <button class="mood-btn" data-mood="tired" data-emoji="😴">疲れた</button>
+                            <button class="mood-btn" data-mood="focused" data-emoji="🎯">集中</button>
+                            <button class="mood-btn" data-mood="stressed" data-emoji="😰">ストレス</button>
+                            <button class="mood-btn" data-mood="creative" data-emoji="💡">創造的</button>
+                            <button class="mood-btn" data-mood="calm" data-emoji="😌">落ち着いた</button>
+                        </div>
+                        <div id="mood-result" class="mood-result"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pleasure-actions">
+                <button id="pleasure-analyze" class="analyze-btn">✨ 自動整理する</button>
+            </div>
+
+            <div id="analysis-result" class="analysis-result hidden">
+                <div class="result-header">🎯 最適化完了</div>
+                <div class="result-content"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- コンテキスト入力モーダル -->
+    <div id="context-modal" class="context-modal hidden">
+        <div class="context-content">
+            <div class="context-header">
+                <h3>🧩 コンテキスト入力</h3>
+                <button id="context-close" class="context-close">×</button>
+            </div>
+            <div class="context-body">
+                <label>タスク名<input id="cx-title" type="text" placeholder="例: 企画書ドラフト" /></label>
+                <label>目的/アウトカム<textarea id="cx-purpose" rows="2" placeholder="何を達成したい？"></textarea></label>
+                <div class="grid-2">
+                    <label>重要度<select id="cx-importance"><option value="3">高</option><option value="2" selected>中</option><option value="1">低</option></select></label>
+                    <label>緊急度<select id="cx-urgency"><option value="3">高</option><option value="2" selected>中</option><option value="1">低</option></select></label>
+                </div>
+                <div class="grid-2">
+                    <label>品質レベル<select id="cx-quality"><option value="3">高</option><option value="2" selected>中</option><option value="1">低</option></select></label>
+                    <label>希望期限<input id="cx-deadline" type="date" /></label>
+                </div>
+                <label>依存/レビュー（カンマ区切り）<input id="cx-deps" type="text" placeholder="法務チェック, デザイン承認" /></label>
+                <label>未知点（メモ）<textarea id="cx-unknowns" rows="2" placeholder="不確実な点"></textarea></label>
+                <label>参考リンク<input id="cx-link" type="url" placeholder="https://..." /></label>
+            </div>
+            <div class="context-actions">
+                <button id="context-analyze" class="context-btn">保存して分析</button>
+            </div>
+            <div id="context-result" class="context-result hidden"></div>
+        </div>
+    </div>
+
+    <!-- 朝の儀式モーダル -->
+    <div id="morning-ritual-modal" class="morning-modal hidden">
+        <div class="morning-content">
+            <div class="morning-header">
+                <h2>🌅 おはよう！今日はどんな感じ？</h2>
+                <div class="morning-time" id="morning-time"></div>
+            </div>
+            
+            <div class="morning-sections">
+                <!-- エネルギー状態 -->
+                <div class="morning-section">
+                    <h3>⚡ 今日のエネルギーは？</h3>
+                    <div class="energy-slider">
+                        <input type="range" id="energy-range" min="1" max="5" value="3">
+                        <div class="energy-labels">
+                            <span>😴 低</span>
+                            <span>😊 普通</span>
+                            <span>⚡ 高</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 今日の予定 -->
+                <div class="morning-section">
+                    <h3>📅 今日の重要な予定は？</h3>
+                    <div class="schedule-options">
+                        <button class="schedule-btn" data-schedule="meeting">📊 重要MTG</button>
+                        <button class="schedule-btn" data-schedule="deadline">⏰ 締切あり</button>
+                        <button class="schedule-btn" data-schedule="creative">💡 企画作業</button>
+                        <button class="schedule-btn" data-schedule="routine">📋 通常業務</button>
+                        <button class="schedule-btn" data-schedule="free">🆓 余裕あり</button>
+                    </div>
+                </div>
+
+                <!-- 気分・状況 -->
+                <div class="morning-section">
+                    <h3>😊 今の気持ちは？</h3>
+                    <div class="feeling-options">
+                        <button class="feeling-btn" data-feeling="motivated">🚀 やる気</button>
+                        <button class="feeling-btn" data-feeling="calm">😌 落ち着き</button>
+                        <button class="feeling-btn" data-feeling="anxious">😰 不安</button>
+                        <button class="feeling-btn" data-feeling="excited">🎉 ワクワク</button>
+                        <button class="feeling-btn" data-feeling="tired">😴 眠い</button>
+                        <button class="feeling-btn" data-feeling="focused">🎯 集中</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="morning-actions">
+                <button id="morning-analyze" class="morning-analyze-btn">🎯 今日を最適化する</button>
+            </div>
+
+            <div id="morning-result" class="morning-result hidden">
+                <div class="result-header">✨ 今日の設計図</div>
+                <div class="day-design">
+                    <div class="mode-recommendation"></div>
+                    <div class="schedule-optimization"></div>
+                    <div class="energy-management"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Inbox パネル -->
+    <div id="inbox-panel" class="inbox-panel hidden">
+        <div class="inbox-header">
+            <div class="title">Inbox（自動取り込み + 手動追加）</div>
+            <div class="actions">
+                <button id="inbox-add" class="inbox-btn">＋割り込みを入れる</button>
+                <button id="inbox-close" class="inbox-btn">閉じる</button>
+            </div>
+        </div>
+        <div id="inbox-list" class="inbox-list"></div>
+    </div>
+
+    <!-- 非モーダル 仕分けオーバーレイ -->
+    <div id="triage-overlay" class="triage-overlay hidden">
+        <div class="triage-title">サッと仕分け</div>
+        <div id="triage-text" class="triage-text"></div>
+        <div id="ai-suggestion" style="display: none;"></div>
+        <div class="triage-actions">
+            <button data-triage="now" class="triage-btn">いま</button>
+            <button data-triage="am" class="triage-btn">午前まとめ</button>
+            <button data-triage="pm" class="triage-btn">午後まとめ</button>
+            <button data-triage="later" class="triage-btn">あとで</button>
+            <button data-triage="delegate" class="triage-btn">まかせる</button>
+        </div>
+    </div>
+
+    <!-- まとめて処理パネル -->
+    <div id="batch-panel" class="batch-panel hidden">
+        <div class="batch-header">
+            <div class="title">まとめて処理（20分）</div>
+            <div class="timer" id="batch-timer">20:00</div>
+        </div>
+        <div id="batch-list" class="batch-list"></div>
+        <div class="batch-actions">
+            <button id="batch-start" class="batch-btn">開始</button>
+            <button id="batch-stop" class="batch-btn">終了</button>
+            <button id="batch-close" class="batch-btn">閉じる</button>
+        </div>
+    </div>
+
+    <!-- 完了・連絡テンプレ モーダル -->
+    <div id="done-modal" class="done-modal hidden">
+        <div class="done-content">
+            <div class="done-title">完了連絡</div>
+            <textarea id="done-template" class="done-text"></textarea>
+            <div class="done-actions">
+                <button id="done-send" class="done-btn">送信</button>
+                <button id="done-close" class="done-btn">閉じる</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 週次レビュー モーダル -->
+    <div id="review-modal" class="review-modal hidden">
+        <div class="review-content">
+            <div class="review-title">週のふりかえり</div>
+            <div id="review-kpis" class="review-kpis"></div>
+            <div class="review-actions">
+                <button id="review-close" class="review-btn">閉じる</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Inboxパネル -->
+    <div id="inbox-panel" class="inbox-panel hidden">
+        <div class="inbox-header">
+            <div class="title">受け取った依頼</div>
+            <button id="inbox-add" class="add-btn">+ 追加</button>
+            <button id="inbox-close" class="close-btn">×</button>
+        </div>
+        <div id="inbox-list" class="inbox-list"></div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

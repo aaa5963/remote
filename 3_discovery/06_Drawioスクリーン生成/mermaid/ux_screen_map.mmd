@@ -1,0 +1,13 @@
+graph TD
+  IN1[IN1: 入口] --> TR1[TR1: 仕分け]
+  TR1 -->|いま| FO1[FO1: 作業中の表示]
+  TR1 -->|まとめ| BA1[BA1: まとめて処理]
+  TR1 -->|まかせる| DO1[DO1: 完了と連絡]
+  TR1 -->|あとで| RV1[RV1: 週のふりかえり]
+  FO1 --> BA1
+  BA1 --> DO1
+  DO1 --> RV1
+
+  classDef node fill:#F3F4F6,stroke:#94A3B8,color:#111827;
+  class IN1,TR1,BA1,FO1,DO1,RV1 node;
+

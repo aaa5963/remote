@@ -1,0 +1,143 @@
+# TaskKiller MVP開発タスク（HTML/CSS/JS）
+
+dev_tasks:
+  - id: T1_FOUNDATION
+    title: "基盤環境 + 常駐ウィンドウ基本構造"
+    description: "HTML/CSS/JSの基盤セットアップ + 常駐ミニウィンドウの基本表示"
+    priority: 1
+    estimate_h: 2
+    status: TODO
+    depends: []
+    acceptance_criteria:
+      - "index.htmlで常駐ウィンドウ（200x80px）が右上に表示される"
+      - "半透明（85%）、角丸、ドロップシャドウが適用される"
+      - "フォーカスを奪わず、ドラッグで移動可能"
+      - "localStorage基本機能が動作する"
+    outputs:
+      - "src/index.html（基本構造）"
+      - "src/styles.css（常駐ウィンドウスタイル）"
+      - "src/app.js（基本クラス構造）"
+    test_points:
+      - "ブラウザで開いて常駐ウィンドウが表示される"
+      - "ドラッグで移動できる"
+      - "他の要素のフォーカスを奪わない"
+
+  - id: T2_COMMAND_PALETTE
+    title: "コマンドパレット + ホットキー"
+    description: "Cmd+Shift+Tでコマンドパレット呼び出し + 基本コマンド実装"
+    priority: 2
+    estimate_h: 2
+    status: TODO
+    depends: [T1_FOUNDATION]
+    acceptance_criteria:
+      - "Cmd+Shift+Tでコマンドパレット（400x300px）が中央に表示"
+      - "tk next, tk done, tk help コマンドが動作"
+      - "実行後は自動でクローズ"
+      - "ESCキーでもクローズ可能"
+    outputs:
+      - "src/app.js（CommandPaletteクラス）"
+      - "src/styles.css（パレットスタイル）"
+    test_points:
+      - "ホットキーで呼び出せる"
+      - "コマンド入力・実行ができる"
+      - "実行後に自動で消える"
+
+  - id: T3_PLEASURE_INPUT
+    title: "快感入力システム（ST1）"
+    description: "音声・テキスト入力 + 美しいフィードバック + 自動整理"
+    priority: 3
+    estimate_h: 2
+    status: TODO
+    depends: [T1_FOUNDATION, T2_COMMAND_PALETTE]
+    acceptance_criteria:
+      - "テキスト入力時に美しいアニメーション表示"
+      - "入力から0.5秒以内で自動分類・優先度付け"
+      - "次にやることを1つだけ表示"
+      - "完了時の達成感演出"
+    outputs:
+      - "src/app.js（PleasureInputクラス）"
+      - "src/styles.css（入力アニメーション）"
+    test_points:
+      - "入力時のアニメーションが美しい"
+      - "レスポンス時間が0.5秒以内"
+      - "自動分類が機能する"
+
+  - id: T4_MORNING_RITUAL
+    title: "朝の儀式システム（ST2）"
+    description: "朝の「今日どう？」+ 気分入力 + 1日設計図生成"
+    priority: 4
+    estimate_h: 1.5
+    status: TODO
+    depends: [T3_PLEASURE_INPUT]
+    acceptance_criteria:
+      - "朝の美しい質問画面が表示"
+      - "気分・エネルギー入力で自動最適化"
+      - "企画/実行モード切り替え提案"
+      - "美しい1日設計図を視覚表示"
+    outputs:
+      - "src/app.js（MorningRitualクラス）"
+      - "src/styles.css（儀式画面スタイル）"
+    test_points:
+      - "朝の質問が美しく表示される"
+      - "気分入力で最適化される"
+      - "1日設計図が生成される"
+
+  - id: T5_PARTNER_INTELLIGENCE
+    title: "パートナー知能 + 学習機能"
+    description: "行動パターン学習 + 先回り提案 + 文脈理解"
+    priority: 5
+    estimate_h: 2
+    status: TODO
+    depends: [T4_MORNING_RITUAL]
+    acceptance_criteria:
+      - "ユーザーの行動パターンをlocalStorageで学習"
+      - "時間帯・エネルギー状態に応じた最適提案"
+      - "「そろそろ休憩？」等の先回り提案"
+      - "作業文脈の自動保存・復帰"
+    outputs:
+      - "src/app.js（PartnerIntelligenceクラス）"
+      - "src/app.js（学習アルゴリズム）"
+    test_points:
+      - "行動パターンが学習される"
+      - "適切なタイミングで提案される"
+      - "文脈復帰が機能する"
+
+  - id: T6_POLISH_INTEGRATION
+    title: "統合・最適化 + 最終調整"
+    description: "全機能統合 + パフォーマンス最適化 + アクセシビリティ"
+    priority: 6
+    estimate_h: 1.5
+    status: TODO
+    depends: [T5_PARTNER_INTELLIGENCE]
+    acceptance_criteria:
+      - "全機能がスムーズに連携"
+      - "レスポンス時間300ms以内"
+      - "キーボードナビゲーション対応"
+      - "エラーハンドリング完備"
+    outputs:
+      - "src/app.js（統合・最適化）"
+      - "src/styles.css（最終調整）"
+      - "dev/docs/user_guide.md"
+    test_points:
+      - "全機能が期待通り動作"
+      - "パフォーマンスが良好"
+      - "アクセシビリティ要件満たす"
+
+# 実行順序
+execution_order:
+  1: T1_FOUNDATION
+  2: T2_COMMAND_PALETTE  
+  3: T3_PLEASURE_INPUT
+  4: T4_MORNING_RITUAL
+  5: T5_PARTNER_INTELLIGENCE
+  6: T6_POLISH_INTEGRATION
+
+# 技術構成
+tech_stack:
+  frontend: "HTML5 + CSS3 + Vanilla JavaScript"
+  storage: "localStorage"
+  state_management: "EventBus + Observer Pattern"
+  animations: "CSS Transitions + Web Animations API"
+  hotkeys: "addEventListener keydown"
+  testing: "Console.log + Manual Testing"
+

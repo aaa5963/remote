@@ -1,0 +1,12 @@
+param,value
+region,日本
+target_companies,20000
+individual_users_per_company,3
+team_adoption_rate,0.05
+team_conversion_rate,0.30
+department_expansion_rate,0.10
+individual_price_month,0
+team_price_month,500
+enterprise_price_month,1000
+platform_fee_year,50000
+months,12

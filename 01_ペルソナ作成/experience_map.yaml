@@ -1,0 +1,43 @@
+persona:
+  id: P001
+  name: マリ
+  profile:
+    age_gender: 26歳女性
+    occupation: マーケター/営業企画/BizOps
+  behaviors: 
+    - メールチェック、今日のMTG確認
+    - 営業企画の資料作成、直接アプローチの準備
+    - MTG参加、議事録作成
+    - 企画と実行のバランス調整、タスク整理
+    - 明日の準備、思いついたことをメモ
+  values: 成果を出したい、効率的に仕事を進めたい、でも面倒なことはしたくない
+experience_map:
+  phases:
+    - id: PH1
+      name: "朝の準備・確認"
+      actions:
+        - id: A101
+          label: "メールチェック、今日のMTG確認"
+          notes: ["情報が散らばっている", "優先度がわからない"]
+    - id: PH2
+      name: "企画・実行作業"
+      actions:
+        - id: A201
+          label: "営業企画の資料作成、直接アプローチ"
+          notes: ["企画と実行のバランスが取れない", "思いつきで動いてしまう"]
+    - id: PH3
+      name: "MTG・記録作業"
+      actions:
+        - id: A301
+          label: "MTG参加、議事録作成"
+          notes: ["議事録とタスクの集約が面倒", "MTGごとのタスク管理が面倒"]
+    - id: PH4
+      name: "整理・準備"
+      actions:
+        - id: A401
+          label: "タスク整理、明日の準備"
+          notes: ["開くのも面倒", "やりきりができない", "忘れる"]
+numbering_policy:
+  - prefix: P=Persona, PH=Phase, A=Action
+  - 以後の課題(PR)/解決策(SL)/ストーリー(ST)と連番で紐付けます
+

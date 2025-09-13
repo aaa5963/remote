@@ -1,0 +1,142 @@
+roadmap_timeline:
+  phases:
+    - phase: "Phase 0: ハッカソン・プロトタイプ"
+      period: "2025年9月"
+      goal: "コンセプト検証・初期フィードバック"
+      key_deliverables:
+        - "MVP開発完了（HTML/CSS/JS）"
+        - "常駐パートナー・快感入力・朝の儀式"
+        - "プレゼンテーション・デモ準備"
+      success_metrics:
+        - "ハッカソン評価"
+        - "初期ユーザーフィードバック"
+
+    - phase: "Phase 1: 個人こっそり使用市場"
+      period: "2025年10月-2026年9月"
+      goal: "3,000人ユーザーベース構築"
+      strategy: "フリーミアム・バイラル拡散"
+      quarters:
+        - quarter: "Q4 2025"
+          focus: "技術基盤・UX最適化"
+          deliverables:
+            - "PWA化（オフライン対応）"
+            - "データ同期・バックアップ機能"
+            - "ユーザー行動分析実装"
+            - "ProductHunt投稿"
+        - quarter: "Q1-Q2 2026"
+          focus: "AI機能・プラットフォーム拡張"
+          deliverables:
+            - "自然言語処理改善"
+            - "Chrome拡張機能"
+            - "Slack/Teams連携"
+            - "コミュニティ構築"
+        - quarter: "Q3 2026"
+          focus: "バイラル機能・分析基盤"
+          deliverables:
+            - "招待システム"
+            - "成果共有機能"
+            - "ユーザー行動分析"
+      success_metrics:
+        - "ユーザー数: 3,000人"
+        - "継続率: 70%以上"
+        - "NPS: 50以上"
+        - "口コミ拡散率: 20%以上"
+      investment: "年間500万円"
+      team_size: "2名エンジニア"
+      revenue: "0円（投資フェーズ）"
+
+    - phase: "Phase 2: チーム導入・収益化"
+      period: "2026年10月-2027年9月"
+      goal: "300チーム・年間540万円売上"
+      strategy: "自然なチーム拡散・有料化"
+      quarters:
+        - quarter: "Q4 2026"
+          focus: "チーム機能・課金システム"
+          deliverables:
+            - "チーム招待・管理"
+            - "Stripe決済統合"
+            - "セルフサービス購入"
+        - quarter: "Q1-Q2 2027"
+          focus: "エンタープライズ準備・カスタマーサクセス"
+          deliverables:
+            - "SSO（Single Sign-On）"
+            - "オンボーディング自動化"
+            - "コンテンツマーケティング"
+        - quarter: "Q3 2027"
+          focus: "機能拡張・スケーリング準備"
+          deliverables:
+            - "高度な分析・レポート"
+            - "API提供開始"
+            - "インフラ強化"
+      success_metrics:
+        - "チーム数: 300チーム"
+        - "年間売上: 540万円"
+        - "チーム継続率: 85%以上"
+        - "アップグレード率: 30%"
+      investment: "年間1,500万円"
+      team_size: "5名（開発3名、営業1名、CS1名）"
+      revenue: "540万円"
+
+    - phase: "Phase 3: 部署拡大・エンタープライズ"
+      period: "2027年10月-2028年9月"
+      goal: "30社企業導入・年間1,230万円売上"
+      strategy: "企業全体展開・プラットフォーム化"
+      quarters:
+        - quarter: "Q4 2027"
+          focus: "エンタープライズ機能・営業体制"
+          deliverables:
+            - "部署横断ダッシュボード"
+            - "ERP/CRM連携"
+            - "エンタープライズセールス"
+        - quarter: "Q1-Q2 2028"
+          focus: "プラットフォーム化・グローバル準備"
+          deliverables:
+            - "サードパーティアプリ連携"
+            - "多言語・多通貨対応"
+            - "組織レベル最適化AI"
+        - quarter: "Q3 2028"
+          focus: "次世代機能・事業拡張"
+          deliverables:
+            - "VR/AR統合検討"
+            - "関連サービス展開"
+            - "IPO準備"
+      success_metrics:
+        - "企業導入: 30社"
+        - "年間売上: 1,230万円"
+        - "企業継続率: 90%以上"
+        - "市場シェア: ニッチ分野1位"
+      investment: "年間5,000万円"
+      team_size: "15名（開発8名、営業3名、CS2名、マーケ2名）"
+      revenue: "1,230万円"
+
+  long_term_vision:
+    period: "2029年以降"
+    ultimate_goal: "管理という概念の消滅"
+    objectives:
+      - "グローバル展開: アジア・欧米市場進出"
+      - "業界標準化: TaskKillerアプローチの業界標準化"
+      - "社会変革: 管理しない働き方の社会実装"
+      - "技術革新: 脳科学・AI融合による究極の無意識最適化"
+
+  risks_and_mitigation:
+    technical_risks:
+      - risk: "AI精度"
+        mitigation: "継続的学習・改善サイクル"
+      - risk: "スケーラビリティ"
+        mitigation: "クラウドネイティブ設計"
+      - risk: "セキュリティ"
+        mitigation: "外部監査・認証取得"
+    market_risks:
+      - risk: "競合参入"
+        mitigation: "特許・先行者優位確保"
+      - risk: "需要変化"
+        mitigation: "柔軟な機能追加・ピボット"
+      - risk: "経済変動"
+        mitigation: "複数価格帯・フリーミアム維持"
+    business_risks:
+      - risk: "資金調達"
+        mitigation: "段階的成長・収益性重視"
+      - risk: "人材確保"
+        mitigation: "リモート・グローバル採用"
+      - risk: "法規制"
+        mitigation: "早期コンプライアンス対応"

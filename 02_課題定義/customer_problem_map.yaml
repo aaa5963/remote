@@ -1,0 +1,55 @@
+customer_problem_map:
+  persona_ref: P001
+  phases:
+    - id: PH1
+      actions:
+        - id: A101
+          thoughts: ["今日何から手をつけよう", "メールが多すぎる", "MTGの準備できてない"]
+          emotions: ["焦り", "混乱", "不安"]
+          issues: [PR1]
+    - id: PH2
+      actions:
+        - id: A201
+          thoughts: ["これ本当に優先度高い？", "また思いつきで動いてる", "計画通りにいかない"]
+          emotions: ["迷い", "自己嫌悪", "ストレス"]
+          issues: [PR2]
+    - id: PH3
+      actions:
+        - id: A301
+          thoughts: ["議事録どこに書こう", "タスクがまた増えた", "整理が追いつかない"]
+          emotions: ["疲労", "諦め", "イライラ"]
+          issues: [PR3]
+    - id: PH4
+      actions:
+        - id: A401
+          thoughts: ["今日も結局何も進まなかった", "明日こそは", "でも面倒くさい"]
+          emotions: ["後悔", "無力感", "憂鬱"]
+          issues: [PR4]
+  problems:
+    - id: PR1
+      summary: 情報が散らばりすぎて優先度がつけられない
+      causes: ["複数のツールに情報が分散", "統一されたタスク管理システムがない", "緊急度と重要度の判断基準が曖昧"]
+      impact: "朝の30分を情報整理に浪費、重要タスクの見落とし"
+      linked_actions: [A101]
+      occurs_in_phases: [PH1]
+    - id: PR2
+      summary: 企画と実行のバランスが取れず思いつきで動いてしまう
+      causes: ["長期計画と日々のタスクが連動していない", "進捗が見えない", "成果測定の仕組みがない"]
+      impact: "戦略的な仕事ができない、成果が出ない、やりがいを感じられない"
+      linked_actions: [A201]
+      occurs_in_phases: [PH2]
+    - id: PR3
+      summary: MTGで発生するタスクの集約と管理が面倒すぎる
+      causes: ["議事録とタスクが別々の場所に記録される", "MTGごとに管理方法が違う", "フォローアップの仕組みがない"]
+      impact: "タスクの抜け漏れ、約束の忘れ、信頼失墜"
+      linked_actions: [A301]
+      occurs_in_phases: [PH3]
+    - id: PR4
+      summary: タスク管理ツールを開くのも面倒で継続できない
+      causes: ["ツールが重い・複雑", "入力が面倒", "見返すメリットを感じない"]
+      impact: "3時間で飽きる、やりきれない、成果が出ない悪循環"
+      linked_actions: [A401]
+      occurs_in_phases: [PH4]
+  numbering_policy:
+    - prefix: PH=Phase, A=Action, PR=Problem
+

@@ -1,0 +1,15 @@
+sequenceDiagram
+  autonumber
+  participant U as ユーザー
+  participant Ext as 外部（Slack/メール/会議）
+  participant AI as AI
+  participant App as アプリ
+
+  Ext->>App: 依頼到着
+  App->>AI: 内容・期限・送信者を抽出
+  AI-->>App: 仕分け案（いま/まとめ/あとで/まかせる）
+  App->>U: 画面端に小さなカードで提示（非モーダル）
+  U-->>App: 1タップで選択
+  App->>App: 枠に自動配置/テンプレ下書き
+  App-->>U: 完了トースト（操作は続行可能）
+

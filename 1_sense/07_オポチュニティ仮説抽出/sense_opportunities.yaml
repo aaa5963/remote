@@ -1,0 +1,100 @@
+opportunities:
+  - id: OP001
+    title: ゼロタスク管理革命
+    evidence: 顧客調査で「管理したくない」が深層ニーズ、競合は全て「管理を楽にする」アプローチ
+    customer_pain: 管理のための管理で疲弊、メタ作業による本質業務の圧迫
+    competitor_gap: 全競合が「管理改善」に留まり「管理排除」に未着手
+    trend_trigger: AI自動化技術、ウェルビーイング重視トレンド
+    expected_value: タスク管理疲れ市場の独占、新カテゴリ創造
+    risk_note: 概念が新しすぎてユーザー理解に時間要する可能性
+    quick_test: 「管理しない」体験のユーザビリティテスト、継続率測定
+
+  - id: OP002
+    title: 快感入力システム
+    evidence: 顧客調査で「気持ちよくありたい」ニーズ、競合の機械的UI問題
+    customer_pain: 入力作業が苦痛、冷たい・無機質なインターフェース
+    competitor_gap: 美しさ・気持ちよさを重視したアプリが皆無
+    trend_trigger: エモーショナルUX、マルチモーダル入力技術
+    expected_value: 入力体験の革命、使うこと自体が楽しみになる
+    risk_note: 美しさ重視で機能性が犠牲になるリスク
+    quick_test: 入力時の満足度測定、リピート率・滞在時間分析
+
+  - id: OP003
+    title: 常駐パートナー設計
+    evidence: 顧客調査で「理解されたい・安心したい」ニーズ、競合の侵入的UI問題
+    customer_pain: ツールがいつの間にか忘れられる、必要時にアクセスできない
+    competitor_gap: 全競合がアプリとして存在、パートナーとしての設計なし
+    trend_trigger: AI パートナー技術、常駐・統合型ソフトウェア
+    expected_value: ツール→パートナーのパラダイムシフト
+    risk_note: 常駐による邪魔感、プライバシー懸念
+    quick_test: 常駐受容度測定、邪魔感vs安心感の評価
+
+  - id: OP004
+    title: 3時間継続性ソリューション
+    evidence: 顧客・競合調査で継続性が最大の課題、3時間で飽きる現象が普遍的
+    customer_pain: どんなツールも3時間〜3日で飽きる、習慣化できない
+    competitor_gap: 全競合が継続性の根本解決に未着手、ゲーミフィケーション程度
+    trend_trigger: 行動科学・習慣形成技術、ドーパミン研究
+    expected_value: 継続性問題の根本解決、市場の最大ペインポイント解決
+    risk_note: 個人差が大きく、万人向けソリューション困難
+    quick_test: 3時間・3日・3週間の継続率測定
+
+  - id: OP005
+    title: 無意識最適化エンジン
+    evidence: 顧客調査で「考えたくない」ニーズ、競合の手動設定・判断依存
+    customer_pain: 優先度判断・分類作業による認知負荷過多
+    competitor_gap: AI活用は限定的、個人学習・予測機能が不十分
+    trend_trigger: 機械学習・行動予測技術、パーソナライゼーション
+    expected_value: 認知負荷ゼロの実現、真の個人最適化
+    risk_note: 学習データ不足、プライバシー・透明性の課題
+    quick_test: 自動判断精度測定、認知負荷軽減効果測定
+
+  - id: OP006
+    title: 朝の儀式マーケット
+    evidence: 顧客調査で1日のスタート体験重視、競合の機械的タスク表示
+    customer_pain: 1日の始まりが混乱・不安、計画性のなさ
+    competitor_gap: 朝の特別体験・儀式性を提供するアプリなし
+    trend_trigger: ウェルビーイング・マインドフルネス、モーニングルーティン文化
+    expected_value: 1日の質向上、朝の体験価値創造
+    risk_note: 文化・個人差による受容性のばらつき
+    quick_test: 朝の儀式参加率、1日の満足度向上測定
+
+  - id: OP007
+    title: 気分・エネルギー適応システム
+    evidence: 顧客調査で感情配慮の重要性、競合の画一的アプローチ
+    customer_pain: 疲れている時も同じタスク、気分に合わない作業でストレス
+    competitor_gap: 気分・エネルギー状態を考慮したアプリが皆無
+    trend_trigger: 感情AI、バイオメトリクス、ウェルビーイング技術
+    expected_value: 個人の状態に完全適応、ストレス軽減・効率向上
+    risk_note: 感情認識技術の精度、プライバシー懸念
+    quick_test: 気分適応度測定、ストレス軽減効果検証
+
+  - id: OP008
+    title: 文脈復帰テクノロジー
+    evidence: 顧客調査で中断・復帰の困難、競合の文脈保持機能不足
+    customer_pain: 割り込み後の作業復帰が困難、集中状態の再構築に時間
+    competitor_gap: 文脈保存・復帰機能が皆無または限定的
+    trend_trigger: コンテキストAI、状態保存技術
+    expected_value: 中断されても生産性維持、マルチタスク環境での競争優位
+    risk_note: 技術的複雑性、個人差による効果のばらつき
+    quick_test: 復帰時間短縮効果、文脈理解精度測定
+
+  - id: OP009
+    title: 企画・実行バランス最適化
+    evidence: ペルソナ調査でバランス不良が主要課題、競合の分離アプローチ
+    customer_pain: 企画ばかりで実行不足、または実行ばかりで戦略性不足
+    competitor_gap: 企画と実行を統合的に最適化するアプリなし
+    trend_trigger: 戦略実行管理、アジャイル手法の普及
+    expected_value: 戦略的思考と実行力の両立、知識労働者の生産性革命
+    risk_note: 最適バランスの個人差、測定指標の複雑性
+    quick_test: 企画・実行比率の最適化効果、成果向上測定
+
+  - id: OP010
+    title: タスク管理疲れ専門市場
+    evidence: 競合・顧客調査で既存ツール疲れが普遍的課題
+    customer_pain: 多数のツールを試して疲弊、どれも続かない絶望感
+    competitor_gap: 既存ツール疲れを専門的に解決するサービスなし
+    trend_trigger: ツール疲れ・デジタル疲労の社会問題化
+    expected_value: ニッチ市場の独占、高い顧客ロイヤリティ
+    risk_note: 市場規模の限定性、ネガティブブランディングリスク
+    quick_test: ツール疲れ度診断、TaskKiller体験後の疲労軽減測定

@@ -1,0 +1,60 @@
+screens:
+  - id: SC1
+    title: "常駐ミニウィンドウ"
+    type: "resident"
+    size: "200x80px"
+    position: "top-right"
+    links_stories: [ST1, ST2]
+    features:
+      - "半透明表示"
+      - "フォーカス奪わない"
+      - "ドラッグ移動可能"
+      - "最小化可能"
+  - id: SC2  
+    title: "コマンドパレット"
+    type: "overlay"
+    size: "400x300px"
+    position: "center"
+    hotkey: "Cmd+Shift+T"
+    links_stories: [ST1, ST2, ST3, ST4]
+    features:
+      - "ホットキー呼び出し"
+      - "実行後自動クローズ"
+      - "ファジー検索"
+      - "履歴機能"
+  - id: SC3
+    title: "フル画面（詳細・設定）"
+    type: "fullscreen"
+    size: "800x600px"
+    position: "center"
+    links_stories: [ST3, ST4]
+    features:
+      - "詳細分析表示"
+      - "設定変更"
+      - "データエクスポート"
+      - "使用頻度: 低"
+
+mapping:
+  ST1: SC1, SC2  # 快感入力型 無意識整理
+  ST2: SC1, SC2  # 儀式的快感型 1日開始  
+  ST3: SC2, SC3  # 創造的快感型 アイデア実現
+  ST4: SC2, SC3  # ステルス習慣型 無意識継続
+
+releases:
+  MVP:
+    screens: [SC1, SC2]
+    focus: "常駐パートナー + コマンド操作"
+  Release1:
+    screens: [SC3]
+    focus: "詳細分析 + 高度な設定"
+
+design_principles:
+  - "邪魔にならない存在感"
+  - "いつでもアクセス可能"
+  - "フォーカスを奪わない"
+  - "美しいが控えめ"
+  - "パワーユーザー対応"
+
+numbering_policy:
+  - prefix: SC=Screen
+

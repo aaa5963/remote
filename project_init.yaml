@@ -1,0 +1,15 @@
+program_id: AIPM_Hackathon
+project_id: TaskKiller
+participant_name: aaaa5963
+flow_dir: hackathon_new
+flow_base: "Flow/202509/2025-09-13/hackathon_new"
+stock_base: "Stock/programs/AIPM_Hackathon/projects/TaskKiller"
+period: 2025-09-13 → 2025-09-13
+purpose: タスク管理ツールを一掃するためのタスク管理ツール
+background: タスク管理ってめんどくさい。開くのも考えるのもメモるのもめんどくさい。3日坊主どころか3時間で飽きることもある。
+app_type: タスク管理アプリ
+main_user: タスク管理に疲れた人
+app_summary: 面倒なタスク管理を一掃して、3時間で飽きない仕組みを提供
+share_repo: "libyn-inc/aipm-hackathon-share"
+share_local_dir: "Share/aipm-hackathon-share"
+

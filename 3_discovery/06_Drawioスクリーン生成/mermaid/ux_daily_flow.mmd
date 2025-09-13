@@ -1,0 +1,35 @@
+flowchart LR
+  subgraph 朝
+    A[起動/朝のひとこと]-->B[今日の計画を自動作成]
+  end
+  subgraph 日中
+    C[外部から依頼<br/>Slack/メール/会議/カレンダー]
+    C-->D{AIが下書き仕分け}
+    D--いま-->E[今すぐ枠 1/2]
+    D--まとめ-->F[午前/午後のまとめ枠]
+    D--まかせる-->G[任せる先・定型文]
+    D--あとで-->H[あとで/しまう]
+  end
+  subgraph 集中
+    I[集中ブロック開始]-->J[通知静かにオフ/緊急のみ]
+    J-->K[常駐から再開/完了/あとで]
+  end
+  subgraph まとめ
+    L[まとめ枠開始 20分]-->M[優先順/テンプレ自動提示]
+    M-->N[上から完了/残りは自動繰り越し]
+  end
+  subgraph 終わり
+    O[今日の成果を自動集計]-->P[明日の集中枠を提案]
+  end
+
+  B-->C
+  E-->I
+  F-->L
+  K-->L
+  N-->O
+
+  classDef ai fill:#E8F3FF,stroke:#6AA6FF,color:#0B3B8C;
+  classDef human fill:#FFF8E6,stroke:#FFC75F,color:#7A4B00;
+  class B,D,J,M,O,P ai;
+  class A,C,E,F,G,H,I,K,L,N human;
+
